@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS curescan;
+USE curescan;
+
+CREATE TABLE IF NOT EXISTS medicines (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  type VARCHAR(255) NOT NULL,
+  manufacturer VARCHAR(255) NOT NULL,
+  price DECIMAL(10,2) NOT NULL DEFAULT 0,
+  genericName VARCHAR(255),
+  genericPrice DECIMAL(10,2) DEFAULT 0,
+  savings DECIMAL(10,2) DEFAULT 0,
+  description TEXT NOT NULL,
+  dosage VARCHAR(255),
+  composition JSON,
+  uses TEXT,
+  sideEffects JSON,
+  aiRecommendation TEXT,
+  pharmacies JSON,
+  availability TINYINT(1) DEFAULT 1,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
